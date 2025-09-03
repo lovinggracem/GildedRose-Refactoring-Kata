@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
-#Setting the strategy pattern
-class DefaultItem:
+#setting the strategy pattern
+class NormalItem:
     def __init__(self,conjured=False):
-        self.conjured = conjured #Include conjured items as default with different degradation rate
+        self.conjured = conjured #included conjured items as normal with different degradation rate, i think it looks cleaner
 
     def update(self,item):
         item.sell_in -= 1
@@ -32,7 +32,7 @@ class BackstagePass:
         else:
             item.quality = min(50,item.quality + 1)
 
-#Strategy mapping
+#strategy mapping
 def get_strategy(item):
     if item.name == "Aged Brie":
         return Brie()
@@ -41,9 +41,9 @@ def get_strategy(item):
     elif item.name == "Backstage passes to a TAFKAL80ETC concert":
         return BackstagePass()
     elif item.name.startswith("Conjured"):
-        return DefaultItem(conjured=True)
+        return NormalItem(conjured=True)
     else:
-        return DefaultItem()
+        return NormalItem()
 
 class GildedRose(object):
     def __init__(self, items):
